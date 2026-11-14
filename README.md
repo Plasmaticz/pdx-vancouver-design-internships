@@ -1,11 +1,11 @@
 # Portland & Vancouver Graphic Design Internships
 
 <!-- OPENINGS:START -->
-**0 current openings**
+**1 current opening**
 
 | Internship | Company | Location |
 | --- | --- | --- |
-| No matching internships on the monitored boards. | | |
+| [NIKE, Inc. Product Graphics Design Internship](<https://nike.wd1.myworkdayjobs.com/nke/job/Beaverton-Oregon/NIKE--Inc-Product-Graphics-Design-Internship_R-97437>) | Nike | Beaverton, OR |
 <!-- OPENINGS:END -->
 
 ### Coverage
