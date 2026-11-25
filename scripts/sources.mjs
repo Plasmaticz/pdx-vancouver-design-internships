@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { sourceFetch } from "./workday-http.mjs";
 
 const INTERN = /\b(?:interns?|internships?|co[- ]?op)\b/i;
 const DESIGN = /\b(?:(?:graphics?|visual|brand(?: identity)?|creative|(?:visual )?communications?|motion|packaging|digital|print) design(?:er|s)?|graphics intern(?:ship)?|motion graphics|art direct(?:ion|or)|print and pattern|design(?: intern(?:ship)?)?\s*[-:,(]\s*(?:graphics?|brand|visual))\b/i;
@@ -144,7 +145,7 @@ async function aks(fetchImpl) {
   );
 }
 
-export async function fetchJobs(fetchImpl = fetch) {
+export async function fetchJobs(fetchImpl = sourceFetch) {
   const sources = [
     ["adidas", () => adidas(fetchImpl)],
     ...WORKDAY.map((source) => [source[0], () => workday(fetchImpl, source)]),
