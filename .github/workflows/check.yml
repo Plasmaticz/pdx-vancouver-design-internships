@@ -26,6 +26,12 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci
+      - name: Diagnose Workday HTTP response
+        run: |
+          curl --silent --show-error --max-time 20 --output "$RUNNER_TEMP/workday-probe.json" \
+            --write-out 'Workday curl HTTP %{http_code} content-type %{content_type}\n' \
+            --header 'Content-Type: application/json' --data-binary '{"appliedFacets":{},"limit":20,"offset":0,"searchText":"intern"}' \
+            'https://nike.wd1.myworkdayjobs.com/wday/cxs/nike/nke/jobs'
       - name: Check openings and alert on new roles
         id: monitor
         env:
